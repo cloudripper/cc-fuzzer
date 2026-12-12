@@ -1,0 +1,37 @@
+# fuzz/.gitignore — emitted by scripts/campaign-init.sh on fresh scaffold.
+#
+# Intent: keep findings/ and the small campaign state TRACKED so git history
+# is the backup of disclosure work; ignore the large, regeneratable rest
+# (corpus, harness binaries, coverage tracefiles, fuzzer logs).
+#
+# DO NOT add `findings/` (or any negated path here) to a top-level .gitignore
+# without ALSO updating this file. The negation has to live in the deepest
+# .gitignore for git to honor it.
+
+# Default: ignore everything under fuzz/ (large, regeneratable, churn-y).
+*
+
+# But keep .gitignore itself tracked so the rules survive a re-init.
+!.gitignore
+
+# Keep the high-value disclosure work tracked — this is the load-bearing line.
+!findings/
+!findings/**
+
+# Keep the campaign's structured state tracked. These files are small and
+# carry the audit trail (findings.jsonl, plan.md, the schema'd
+# JSONs the agents read between ticks). The .trash/ subtree (backup-safe
+# staging from findings.sh and cleanup scripts) is intentionally NOT
+# negated — it's local salvage, not history.
+!state/
+!state/findings.jsonl
+!state/plan.md
+!state/harnesses.json
+!state/harness-built.json
+!state/current.json
+!state/fuzz-config.json
+!state/dropped_crashes.jsonl
+!state/harness-corrections.jsonl
+
+# Keep the nix campaign-flake deps file tracked (campaign-init writes it).
+!nix-deps.nix

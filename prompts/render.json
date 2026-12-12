@@ -1,0 +1,9 @@
+{
+  "_comment": "Where this repo's host (the Claude Code plugin) keeps its rendered prompts, and what it renders them with. plugin_only lists the agents that are HOST ADAPTERS with no host-neutral form, so they stay hand-written in agents/ and the drift check ignores them: nix-builder drives the nix backend, and ops-runner runs the main-thread skills' shell work so its output stays out of Claude Code's main context (a container's driver runs those scripts itself). The core reads this instead of assuming a layout; see docs/EMBEDDING.md §6 and tests/test_isolation.py.",
+  "output_dir": "agents",
+  "profile": "nix",
+  "plugin_only": [
+    "nix-builder",
+    "ops-runner"
+  ]
+}

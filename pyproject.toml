@@ -1,0 +1,66 @@
+# cc_fuzzer_core — the host-independent core of cc-fuzzer.
+#
+# The Claude Code plugin (agents/, skills/, hooks/) is NOT part of this package;
+# it consumes the core through scripts/*.sh shims and bin/cc-fuzzer.
+#
+# Package data: the repo keeps ONE copy of the shared data (STATE_SCHEMA.md,
+# rules/, dictionaries/, templates/, references/, prompts/,
+# skills/delta-sweep/) at the repo root, where the
+# plugin reads it. The wheel force-includes those paths under
+# cc_fuzzer_core/data/ so an installed core finds them via
+# importlib.resources.files("cc_fuzzer_core") / "data" — no duplicated tree
+# and no symlinks in the repo. Core-owned data (models.json) is a real file in
+# src/cc_fuzzer_core/data/ and ships as ordinary package data; the
+# force-included names never collide with it. paths.data() finds both.
+
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cc-fuzzer-core"
+version = "1.0.0"
+description = "Host-independent core of cc-fuzzer: campaign state, crash triage plumbing and loop logic for LLM-in-the-loop fuzzing."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "cloudripper" }]
+requires-python = ">=3.10"
+dependencies = []  # stdlib only; optional extras are imported defensively
+
+[project.urls]
+Homepage = "https://github.com/cloudripper/cc-fuzzer"
+
+[project.scripts]
+cc-fuzzer = "cc_fuzzer_core.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cc_fuzzer_core"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"STATE_SCHEMA.md" = "cc_fuzzer_core/data/STATE_SCHEMA.md"
+"rules" = "cc_fuzzer_core/data/rules"
+"dictionaries" = "cc_fuzzer_core/data/dictionaries"
+"templates" = "cc_fuzzer_core/data/templates"
+"references" = "cc_fuzzer_core/data/references"
+"prompts" = "cc_fuzzer_core/data/prompts"
+# skills a host without the plugin installs too (paths.data("skills", name))
+"skills/delta-sweep" = "cc_fuzzer_core/data/skills/delta-sweep"
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src",
+  "/tests",
+  "/STATE_SCHEMA.md",
+  "/rules",
+  "/dictionaries",
+  "/templates",
+  "/references",
+  "/prompts",
+  "/skills/delta-sweep",
+  "/README.md",
+  "/LICENSE",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

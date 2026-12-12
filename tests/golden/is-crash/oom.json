@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "bash",
+    "<ROOT>/scripts/is-crash.sh",
+    "<ROOT>/tests/fixtures/sanitizer-logs/oom.log"
+  ],
+  "created_dirs": [],
+  "deleted": [],
+  "exit_code": 0,
+  "files": {},
+  "stderr": [],
+  "stdout": [
+    "{\"is_crash\":true,\"category\":\"oom\",\"summary_line\":\"==5555== ERROR: libFuzzer: out-of-memory (malloc(4294967295))\",\"top_frame\":\"malloc @ \",\"exit_code\":null}"
+  ]
+}
